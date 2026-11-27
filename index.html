@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Q版召喚守城戰</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-root" data-state="READY">
+
+    <!-- 頂部遊戲資訊 -->
+    <header id="hud">
+      <div class="hud-item hud-hp">
+        <span class="hud-label">主堡 HP</span>
+        <div class="bar"><div class="bar-fill" id="hp-bar"></div></div>
+        <span class="hud-value" id="hp-text">3000 / 3000</span>
+      </div>
+
+      <div class="hud-item hud-energy">
+        <span class="hud-label">能量</span>
+        <div class="bar"><div class="bar-fill" id="energy-bar"></div></div>
+        <span class="hud-value" id="energy-text">5 / 10</span>
+      </div>
+
+      <div class="hud-item hud-army">
+        <span class="hud-label">兵力</span>
+        <span class="hud-value" id="army-text">0 / 8</span>
+      </div>
+
+      <div class="hud-item hud-wave">
+        <span class="hud-label">波次</span>
+        <span class="hud-value" id="wave-text">0 / 5</span>
+      </div>
+
+      <div class="hud-item hud-enemy">
+        <span class="hud-label">敵人</span>
+        <div class="bar bar-small"><div class="bar-fill" id="enemy-bar"></div></div>
+        <span class="hud-value" id="enemy-text">剩餘 0 / 0</span>
+      </div>
+
+      <div class="hud-item hud-status">
+        <span class="hud-label">狀態</span>
+        <span class="hud-value" id="status-text">準備開始</span>
+      </div>
+
+      <div class="hud-controls">
+        <button type="button" class="btn btn-small" id="pause-btn" disabled>暫停</button>
+        <button type="button" class="btn btn-small btn-ghost" id="restart-btn">重新開始</button>
+      </div>
+    </header>
+
+    <!-- 戰場 -->
+    <main id="stage">
+      <canvas id="game-canvas" aria-label="守城戰場"></canvas>
+
+      <!-- 封面 -->
+      <section id="cover" class="overlay">
+        <div class="panel">
+          <h1 class="title">Q版召喚守城戰</h1>
+          <p class="subtitle">召喚夥伴，守住左邊的主堡！</p>
+          <button type="button" class="btn btn-big" id="start-btn">開始遊戲</button>
+          <p class="hint">點擊下方卡牌或按鍵盤 1~6 召喚夥伴</p>
+        </div>
+      </section>
+
+      <!-- 勝利 / 失敗結算 -->
+      <section id="result-overlay" class="overlay" hidden>
+        <div class="panel">
+          <h2 class="title title-small" id="result-title">勝利！</h2>
+          <p class="subtitle" id="result-sub"></p>
+          <button type="button" class="btn btn-big" id="result-restart-btn">重新開始</button>
+        </div>
+      </section>
+
+      <!-- 暫停提示 -->
+      <section id="pause-overlay" class="overlay" hidden>
+        <div class="panel panel-small">
+          <h2 class="title title-small">遊戲暫停中</h2>
+          <button type="button" class="btn" id="resume-btn">繼續遊戲</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <noscript>此遊戲需要啟用 JavaScript。</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
